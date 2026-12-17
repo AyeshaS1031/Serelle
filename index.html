@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serelle — Clarity for every cycle.</title>
+  <meta name="description" content="Serelle is an offline-first menstrual and reproductive health platform backed by a community survey of 53 Sri Lankan women. Clarity for every cycle." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Inter (Crisp Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- QRCode.js via CDN for live event QR modal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            surface: '#FFFFFF',
+            borderWarm: '#EAE2D8',
+            espresso: '#1F1A17',
+            taupe: '#665B54',
+            crimson: '#9E3A34',
+            crimsonLight: '#B54840',
+            blush: '#F4E6E2',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F1A17;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Smooth animated progress bars for symptom prevalence */
+    .bar-fill {
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle tactile lift on interactive cards */
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -12px rgba(31, 26, 23, 0.08);
+    }
+
+    /* Modal fade transition */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-1.5 group focus:outline-none">
+        <span class="font-serif text-2xl sm:text-[1.7rem] font-bold tracking-tight text-espresso">
+          Serelle<span class="text-crimson">.</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-taupe" aria-label="Primary Navigation">
+        <a href="#reality" class="hover:text-crimson transition-colors">The Reality</a>
+        <a href="#voices" class="hover:text-crimson transition-colors">Voices</a>
+        <a href="#vision" class="hover:text-crimson transition-colors">The 5-Pillar Vision</a>
+        <a href="#awareness" class="hover:text-crimson transition-colors">Awareness</a>
+        <a href="#build" class="hover:text-crimson transition-colors">Build With Us</a>
+      </nav>
+
+      <!-- Desktop Actions + Mobile Hamburger -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button type="button" data-open-qr
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-borderWarm bg-white text-espresso text-xs font-semibold hover:border-crimson hover:text-crimson transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h4.5v4.5h-4.5V4.5zm12 0h4.5v4.5h-4.5V4.5zm-12 12h4.5v4.5h-4.5v-4.5zm12 0h2.25m2.25 0v2.25m0 2.25h-2.25m-2.25-2.25v2.25m-4.5-6h2.25v2.25h-2.25V12z" />
+          </svg>
+          QR Code
+        </button>
+
+        <a href="#join"
+          class="px-4 sm:px-5 py-2.5 rounded-full bg-crimson text-white text-xs sm:text-sm font-semibold hover:bg-crimsonLight transition-colors shadow-sm">
+          Join The Community
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false"
+          class="md:hidden p-2 rounded-xl border border-borderWarm bg-white text-espresso hover:border-crimson transition-colors">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderWarm bg-white/95 backdrop-blur-md">
+      <nav class="px-4 py-4 space-y-1 text-sm font-medium text-espresso" aria-label="Mobile Navigation">
+        <a href="#reality" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush/60 hover:text-crimson transition-colors">The Reality</a>
+        <a href="#voices" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush/60 hover:text-crimson transition-colors">Voices </a>
+        <a href="#vision" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush/60 hover:text-crimson transition-colors">The 5-Pillar Vision</a>
+        <a href="#awareness" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush/60 hover:text-crimson transition-colors">Awareness</a>
+        <a href="#build" class="mobile-nav-link block px-3 py-2.5 rounded-xl hover:bg-blush/60 hover:text-crimson transition-colors">Build With Us</a>
+        <div class="pt-2 border-t border-borderWarm mt-2 flex items-center gap-2">
+          <button type="button" data-open-qr
+            class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-borderWarm bg-cream text-espresso text-xs font-semibold">
+            Show QR Code
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / OPENING -->
+    <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-borderWarm">
+      <!-- Subtle Decorative Warm Glow -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-28 -right-24 w-96 h-96 rounded-full bg-blush/80 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-blush/50 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-3xl">
+          <!-- Eyebrow Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush border border-crimson/15 text-crimson text-[11px] sm:text-xs font-semibold tracking-wider uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-crimson"></span>
+            Women's Hormonal &amp; Menstrual Health • Sri Lanka
+          </div>
+
+          <!-- Brand Headline & Tagline -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-espresso tracking-tight leading-[1.05] mb-3">
+            Serelle<span class="text-crimson">.</span>
+          </h1>
+          <p class="font-serif italic text-2xl sm:text-3xl text-crimson font-normal mb-7">
+            Clarity for every cycle.
+          </p>
+
+          <!-- Personal Opening Story -->
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-[1.12] tracking-tight mb-6">
+            90.6% of us are struggling in silence. It’s time our healthcare listened.
+            </p> 
+ 
+          <p class="text-base sm:text-lg lg:text-xl text-espresso leading-relaxed mb-9 max-w-2xl">
+            <strong class="text-espresso font-semibold">Serelle</strong> began with a personal reality—navigating 60-to-180-day irregular cycles in a world built for 28-day cycles—and grew into a community survey of <strong class="text-espresso font-semibold">50+ Sri Lankan women</strong> across ages 18 to 35+. Before we build software, we’re putting their lived truth on the table.
+          </p>
+
+          <!-- Primary & Secondary Hero CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-6">
+            <a href="#reality"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-crimson text-white font-semibold text-sm sm:text-base hover:bg-crimsonLight transition-all shadow-sm">
+              Explore the Reality 
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button type="button" data-form-link="surveyFormUrl"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white border border-borderWarm text-espresso font-semibold text-sm sm:text-base hover:border-crimson hover:text-crimson transition-all">
+              Share Your Experience
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 01 • THE REALITY -->
+    <section id="reality" class="py-16 sm:py-24 border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson">01 • The Reality</span>
+              <span class="px-3 py-1 rounded-full bg-blush border border-crimson/15 text-crimson text-xs font-semibold">
+                Community Survey (n = 53)
+              </span>
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+              Behind closed doors, women are normalizing real clinical symptoms.
+            </h2>
+          </div>
+
+          <!-- Age Group Breakdown Pill Bar -->
+          <div class="bg-white border border-borderWarm rounded-2xl px-4 py-3 sm:px-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs shadow-sm">
+            <span class="font-bold uppercase tracking-wider text-espresso">Ages (n=53):</span>
+            <span class="inline-flex items-center gap-1.5 text-taupe">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+              18–24: <strong class="text-espresso">49.1%</strong> (26)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-taupe">
+              <span class="w-2.5 h-2.5 rounded-full bg-crimsonLight/75"></span>
+              25–34: <strong class="text-espresso">13.2%</strong> (7)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-taupe">
+              <span class="w-2.5 h-2.5 rounded-full bg-espresso/70"></span>
+              35+: <strong class="text-espresso">37.7%</strong> (20)
+            </span>
+          </div>
+        </div>
+
+        <!-- 4 Crisp Key Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10">
+          <div class="bg-white border border-borderWarm rounded-2xl p-6 card-hover">
+            <p class="font-serif text-4xl font-bold text-crimson mb-1.5">90.6%</p>
+            <p class="text-sm font-semibold text-espresso mb-1">Consistent Symptoms</p>
+            <p class="text-xs text-taupe leading-relaxed">Experience &ge;1 consistent symptom (48/53)</p>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-2xl p-6 card-hover">
+            <p class="font-serif text-4xl font-bold text-espresso mb-1.5">39.6%</p>
+            <p class="text-sm font-semibold text-espresso mb-1">Normalized Pain</p>
+            <p class="text-xs text-taupe leading-relaxed">Assumed it was “normal, all women deal with this or were told it would "go away after marriage” (21/53)</p>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-2xl p-6 card-hover">
+            <p class="font-serif text-4xl font-bold text-crimson mb-1.5">25.0%</p>
+            <p class="text-sm font-semibold text-espresso mb-1">Dismissed By Doctors</p>
+            <p class="text-xs text-taupe leading-relaxed">Among the women who sought medical help, some were brushed off with "lose weight" or painkillers (6/24)</p>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-2xl p-6 card-hover">
+            <p class="font-serif text-4xl font-bold text-espresso mb-1.5">50.9%</p>
+            <p class="text-sm font-semibold text-espresso mb-1">No Proper Tracking</p>
+            <p class="text-xs text-taupe leading-relaxed">Use basic calendars, notes, or don't track at all (27/53)</p>
+          </div>
+        </div>
+
+        <!-- Symptom Prevalence Chart + Clinical Gap Callout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Animated Bar Chart -->
+          <div class="lg:col-span-7 bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Symptom Prevalence</h3>
+                <p class="text-xs sm:text-sm text-taupe mt-1">Share of respondents reporting each symptom consistently</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cream border border-borderWarm text-espresso text-xs font-semibold shrink-0">n = 53</span>
+            </div>
+
+            <div id="symptom-bars" class="space-y-5">
+              <!-- Rendered and animated via JS IntersectionObserver -->
+            </div>
+          </div>
+
+         <!-- Highlighted Clinical Gap & OTC Painkiller Safety Callout Card -->
+          <div class="lg:col-span-5 bg-espresso text-cream rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-md relative overflow-hidden">
+            <div aria-hidden="true" class="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-crimson/35 blur-2xl"></div>
+
+            <div class="relative">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-blush text-[11px] font-semibold uppercase tracking-wider mb-4">
+                The Hidden Safety Crisis
+              </span>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug mb-3">
+                Medical dismissal &amp; dangerous OTC painkiller reliance
+              </h3>
+
+              <p class="text-sm sm:text-base text-cream/90 leading-relaxed mb-5">
+                When women finally overcome stigma to visit a clinic, <strong class="text-white underline decoration-crimson decoration-2">25.0% feel brushed off</strong> with generic advice to <em>&ldquo;lose weight, get married, or just take Mefen 500.&rdquo;</em>
+              </p>
+
+              <!-- Alert Box: OTC Painkiller Examples -->
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4 space-y-3 mb-5">
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">!</span>
+                  <p class="text-xs sm:text-sm text-cream/95 leading-snug">
+                    <strong class="text-white">6–8 Ibuprofen tablets on Day 1</strong> reported by young women trying to function through uninvestigated pelvic pain.
+                  </p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-crimson text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">!</span>
+                  <p class="text-xs sm:text-sm text-cream/95 leading-snug">
+                    <strong class="text-white">1½ packets of Panadol per cycle</strong> (2 tablets at a time) taken by students unable to afford private specialist consultations.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-xs text-cream/75 italic mb-5">
+                Without structured logs of clot size, cycle gaps, and tablet counts, serious conditions like endometriosis and PCOS go undiagnosed for years.
+              </p>
+            </div>
+
+            <!-- Two Stat Callouts -->
+            <div class="relative space-y-3 pt-5 border-t border-white/15">
+              <div class="bg-white/10 border border-white/10 rounded-2xl p-3.5">
+                <p class="text-xs sm:text-sm text-cream/95 leading-snug">
+                  <span class="font-semibold text-white">47.2%</span> delayed seeing a doctor because they thought symptoms weren't &ldquo;serious enough.&rdquo;
+                </p>
+              </div>
+              <div class="bg-crimson/90 border border-white/15 rounded-2xl p-3.5">
+                <p class="text-xs sm:text-sm text-white leading-snug">
+                  <span class="font-semibold text-white">92.5%</span> rated early alerts + doctor summaries helpful <span class="text-blush">(54.7% rated 4–5/5)</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 02 • VOICES (n = 53) -->
+    <section id="voices" class="py-16 sm:py-24 bg-white border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-2">02 • Voices (n = 53)</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+              In their own words.
+            </h2>
+          </div>
+
+          <!-- Interactive Age Filter Pills -->
+          <div id="voice-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter survey voices by age group">
+            <button type="button" data-filter="all"
+              class="voice-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-crimson text-white border border-crimson transition-colors">
+              All
+            </button>
+            <button type="button" data-filter="18–24"
+              class="voice-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              18–24
+            </button>
+            <button type="button" data-filter="25–34"
+              class="voice-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              25–34
+            </button>
+            <button type="button" data-filter="35+"
+              class="voice-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              35+
+            </button>
+          </div>
+        </div>
+
+        <!-- Anonymous Verbatim Quote Cards Grid -->
+        <div id="quotes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 03 • THE SOLUTION BLUEPRINT -->
+    <section id="vision" class="py-16 sm:py-24 border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-2">03 • The Solution Blueprint</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-4">
+            Meet Serelle: An offline-first clinical bridge built for Sri Lankan bodies
+          </h2>
+          <p class="text-base sm:text-lg text-taupe leading-relaxed">
+            We aren’t building another pink calendar. Serelle is a privacy-first mobile companion designed to decode unpredictable cycles, prevent dangerous painkiller overuse, detect red flags that require medical attention early, and turn daily symptoms into a 1-page clinical summary doctors actually respect.
+          </p>
+        </div>
+
+        <!-- Comparison Card: Why Serelle? -->
+        <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 mb-14 shadow-sm">
+          <div class="mb-6">
+            <span class="px-3 py-1 rounded-full bg-blush text-crimson text-xs font-bold uppercase tracking-wider">Why Serelle?</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-3">
+              Calendar math vs. Clinical symptom stability
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Left: Conventional Period Trackers -->
+            <div class="bg-cream border border-borderWarm rounded-2xl p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-taupe mb-2">Conventional Period Trackers</p>
+              <p class="text-sm sm:text-base text-taupe leading-relaxed">
+                Average past dates around a rigid ~28-day assumption. When you have PCOS or skip 90 days, they flash anxiety-inducing <strong class="text-espresso">&ldquo;Late&rdquo;</strong> countdowns, lock core insights behind foreign-currency paywalls, and break completely if you don't bleed.
+              </p>
+            </div>
+
+            <!-- Right: Serelle's Adaptive Engine -->
+            <div class="bg-blush/45 border-2 border-crimson rounded-2xl p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-crimson">Serelle’s Adaptive Engine</p>
+                <span class="px-2.5 py-0.5 rounded-full bg-crimson text-white text-[10px] font-bold uppercase tracking-wide">Built Different</span>
+              </div>
+
+              <p class="text-sm sm:text-base text-espresso leading-relaxed">
+                Instead of red <em>&ldquo;Day 14 Late&rdquo;</em> alerts, Serelle shows calm, pattern-based status updates like <strong class="text-crimson">&ldquo;Extended Window Observed — Day 62&rdquo;</strong> or <strong class="text-crimson">&ldquo;Monitoring Symptom Shift&rdquo;</strong> alongside your personal rolling range. It tracks clot severity and exact painkiller tablet counts across <strong class="text-espresso">5 dedicated modes</strong>—and generates an offline Doctor Summary PDF.
+              </p>
+
+              <!-- 5 Adaptive Modes -->
+              <div class="mt-4 pt-3 border-t border-crimson/15">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-crimson mb-2">5 Adaptive Modes</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-white/75 border border-crimson/20 text-espresso text-xs font-medium">Regular</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/75 border border-crimson/20 text-espresso text-xs font-medium">Endometriosis</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/75 border border-crimson/20 text-espresso text-xs font-medium">Irregular / PCOS</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/75 border border-crimson/20 text-espresso text-xs font-medium">Perimenopause (35+)</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/75 border border-crimson/20 text-espresso text-xs font-medium">No-Bleed / Post-Hysterectomy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The 5-Pillar Vision (EXACTLY 5 Focused App Features) -->
+        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso">The 5-Pillar Vision</h3>
+            <p class="text-sm text-taupe mt-1">Five focused features shaped directly by what respondents asked for.</p>
+          </div>
+          <span class="text-xs font-medium text-taupe">Survey demand tags shown per feature</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+          <!-- Pillar 1 -->
+          <div class="lg:col-span-2 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-blush text-crimson font-serif font-bold text-sm flex items-center justify-center">01</span>
+                <span class="text-[11px] font-semibold text-crimson bg-blush px-2.5 py-1 rounded-full">73.6% • 52.8% Privacy</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso mb-2.5">Offline-First Onboarding &amp; Adaptive Cycle Engine</h4>
+              <p class="text-sm text-taupe leading-relaxed">
+                5 life-stage baselines (Regular, Irregular/PCOS, Endometriosis, Perimenopause 35+, No-Bleed/Post-Hysterectomy) with zero forced cloud sign-up.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="lg:col-span-2 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-blush text-crimson font-serif font-bold text-sm flex items-center justify-center">02</span>
+                <span class="text-[11px] font-semibold text-crimson bg-blush px-2.5 py-1 rounded-full">60.4% Want PDF</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso mb-2.5">Two-Tier Clinical Triage &amp; Painkiller Safety Engine</h4>
+              <p class="text-sm text-taupe leading-relaxed">
+                Safe OTC dose tracking, red-flag detection, and a 1-Click Doctor Summary PDF formatted for fast clinical review.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="lg:col-span-2 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-blush text-crimson font-serif font-bold text-sm flex items-center justify-center">03</span>
+                <span class="text-[11px] font-semibold text-crimson bg-blush px-2.5 py-1 rounded-full">69.8% Demand</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso mb-2.5">Condition-Specific Sri Lankan Nutrition &amp; Movement Guides</h4>
+              <p class="text-sm text-taupe leading-relaxed">
+                Practical, culturally realistic guidance built around local foods and everyday routines.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="lg:col-span-3 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-blush text-crimson font-serif font-bold text-sm flex items-center justify-center">04</span>
+                <span class="text-[11px] font-semibold text-crimson bg-blush px-2.5 py-1 rounded-full">39.6% Demand</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso mb-2.5">Vetted, Judgment-Free Doctor &amp; Affordable Clinic Directory</h4>
+              <p class="text-sm text-taupe leading-relaxed">
+                Trusted local GPs, VOGs, and accessible public/confidential clinics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pillar 5 -->
+          <div class="lg:col-span-3 bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 flex flex-col justify-between card-hover">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-blush text-crimson font-serif font-bold text-sm flex items-center justify-center">05</span>
+                <span class="text-[11px] font-semibold text-crimson bg-blush px-2.5 py-1 rounded-full">56.6% Demand</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso mb-2.5">Heavy-Flow &amp; Sustainable Period Care Hub</h4>
+              <p class="text-sm text-taupe leading-relaxed">
+                Honest guidance on sizing, sterilization, infection prevention, and heavy-flow protection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 04 • AWARENESS -->
+    <section id="awareness" class="py-16 sm:py-24 bg-white border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-2">04 • Awareness</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-5">
+              Beyond the App: Open Community Sessions
+            </h2>
+            <p class="text-base sm:text-lg text-taupe leading-relaxed">
+              Real change doesn't happen on a screen alone. Alongside building Serelle, we are organizing open, stigma-free awareness sessions for local women's communities—so honest conversations start long before a clinic visit.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-cream border border-borderWarm rounded-3xl p-6 sm:p-8 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-espresso mb-5">What Our Community Sessions Cover</h3>
+              <ul class="space-y-4 text-sm sm:text-base text-taupe">
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-crimson font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+                  <span><strong class="text-espresso">Normal vs. Clinical Red Flags:</strong> Helping young women recognize when cramps or irregular gaps signal PCOS or endometriosis.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-crimson font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+                  <span><strong class="text-espresso">Safe Pain &amp; Hygiene Literacy:</strong> Understanding safe OTC painkiller limits and safe sterilization for sustainable period care.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-crimson font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+                  <span><strong class="text-espresso">Co-Creating Serelle:</strong> Turning every attendee’s real questions into the exact features we ship first.</span>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-6 h-6 rounded-full bg-blush text-crimson font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+                  <span><strong class="text-espresso">And more:</strong> Open Q&amp;As, myth-busting conversations, and topics shaped directly by the communities we visit.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 05 • BUILD WITH US -->
+    <section id="build" class="py-16 sm:py-24 border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-2">05 • Build With Us</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Seeking guidance before we write a line of production code.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 card-hover">
+            <div class="w-11 h-11 rounded-2xl bg-blush text-crimson flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">Medical Advisors (VOGs &amp; GPs)</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Validate triage thresholds, painkiller safety alerts, and Doctor Summary PDF structure.
+            </p>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 card-hover">
+            <div class="w-11 h-11 rounded-2xl bg-blush text-crimson flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">Technical Mentors</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Guide offline-first Flutter architecture, local encryption, and adaptive pattern logic.
+            </p>
+          </div>
+
+          <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 card-hover">
+            <div class="w-11 h-11 rounded-2xl bg-blush text-crimson flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso mb-2.5">Community Collaborators</h3>
+            <p class="text-sm text-taupe leading-relaxed">
+              Help host honest, taboo-free awareness sessions at local groups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 06 • JOIN THE COMMUNITY -->
+    <section id="join" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-crimson block mb-2">06 • Join the Community</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight mb-4">
+            Help shape Serelle—and add your voice.
+          </h2>
+
+          <!-- Interactive Role Selector Pills -->
+          <div id="role-pills" class="flex flex-wrap gap-2.5 mt-5" role="tablist" aria-label="Select how you'd like to get involved">
+            <button type="button" data-role="beta"
+              class="role-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-crimson text-white border border-crimson transition-colors">
+              Community Member
+            </button>
+            <button type="button" data-role="medical"
+              class="role-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              Medical Advisor (VOG/GP)
+            </button>
+            <button type="button" data-role="tech"
+              class="role-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              Technical Mentor
+            </button>
+            <button type="button" data-role="awareness"
+              class="role-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream text-taupe border border-borderWarm hover:border-crimson hover:text-espresso transition-colors">
+              Awareness Host
+            </button>
+          </div>
+        </div>
+
+        <!-- Two Side-by-Side Action Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- Card 1: Join the Serelle Community -->
+          <div class="bg-cream border-2 border-crimson/25 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-blush text-crimson text-[11px] font-bold uppercase tracking-wider mb-4">
+                Community &amp; Mentorship
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">Join the Serelle Community</h3>
+              <p id="role-helper-text" class="text-sm sm:text-base text-taupe leading-relaxed mb-7">
+                Get early updates of Serelle v1, receive invites to our open awareness sessions, and help test features shaped for real cycles.
+              </p>
+            </div>
+            <button type="button" data-form-link="communityFormUrl"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-crimson text-white font-semibold text-sm sm:text-base hover:bg-crimsonLight transition-colors shadow-sm">
+              Join Serelle — Sign Up (Google Form)
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Card 2: Share Your Experience (Living Survey) -->
+          <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-cream border border-borderWarm text-espresso text-[11px] font-bold uppercase tracking-wider mb-4">
+                Living Survey • Currently n = 53
+              </span>
+              <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">Share Your Experience (Living Survey)</h3>
+              <p class="text-sm sm:text-base text-taupe leading-relaxed mb-7">
+                Currently at <strong class="text-espresso">n = 53</strong> Sri Lankan women. Every anonymous response strengthens the data behind Serelle.
+              </p>
+            </div>
+            <button type="button" data-form-link="surveyFormUrl"
+              class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-espresso text-white font-semibold text-sm sm:text-base hover:bg-crimson transition-colors shadow-sm">
+              Take the Anonymous Survey
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Event QR Code Trigger -->
+        <div class="text-center">
+          <button type="button" data-open-qr
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream border border-borderWarm text-espresso text-xs sm:text-sm font-semibold hover:border-crimson hover:text-crimson transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h4.5v4.5h-4.5V4.5zm12 0h4.5v4.5h-4.5V4.5zm-12 12h4.5v4.5h-4.5v-4.5zm12 0h2.25m2.25 0v2.25m0 2.25h-2.25m-2.25-2.25v2.25m-4.5-6h2.25v2.25h-2.25V12z" />
+            </svg>
+            Display Event QR Code
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-cream border-t border-borderWarm py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-xl font-bold text-espresso">
+          Serelle <span class="font-normal italic text-crimson">— Clarity for every cycle.</span>
+        </p>
+        <p class="text-xs sm:text-sm text-taupe mt-1">
+          Founder-led community initiative • Data anonymized from n = 53 responses.
+        </p>
+      </div>
+
+      <div class="sm:text-right space-y-1.5">
+        <p class="text-xs sm:text-sm font-semibold text-espresso">Women Who Build • December 20, 2026 • Sri Lanka</p>
+        <button type="button" data-open-qr class="text-xs font-semibold text-crimson hover:underline">
+          Open Live QR Code
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live QR Code Modal -->
+  <div id="qr-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl relative">
+      <button type="button" id="close-qr-modal" aria-label="Close QR code modal"
+        class="absolute top-4 right-4 p-2 rounded-full text-taupe hover:text-espresso hover:bg-cream transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-blush text-crimson text-[11px] font-bold uppercase tracking-wider mb-3">
+        Scan to Open
+      </span>
+      <h3 id="qr-modal-title" class="font-serif text-2xl font-bold text-espresso mb-1">Serelle.</h3>
+      <p class="text-xs text-taupe mb-6">Clarity for every cycle.</p>
+
+      <!-- QR Code Render Target -->
+      <div class="bg-cream border border-borderWarm rounded-2xl p-4 inline-flex items-center justify-center mb-4">
+        <div id="qrcode-container"></div>
+      </div>
+
+      <p id="qr-url-display" class="text-[11px] text-taupe break-all mb-4 px-2"></p>
+
+      <button type="button" id="copy-url-btn"
+        class="w-full py-2.5 rounded-xl bg-espresso text-white text-xs font-semibold hover:bg-crimson transition-colors">
+        Copy Page Link
+      </button>
+    </div>
+  </div>
+
+  <!-- Owner Reminder Modal (shown if Google Form placeholder URLs are clicked) -->
+  <div id="config-notice-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="config-notice-title">
+    <div class="bg-white border border-borderWarm rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative">
+      <button type="button" id="close-config-notice" aria-label="Close reminder"
+        class="absolute top-4 right-4 p-2 rounded-full text-taupe hover:text-espresso hover:bg-cream transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-blush text-crimson text-[11px] font-bold uppercase tracking-wider mb-3">
+        Quick Setup Reminder
+      </span>
+      <h3 id="config-notice-title" class="font-serif text-xl font-bold text-espresso mb-2">
+        Paste your live Google Form URL
+      </h3>
+      <p class="text-sm text-taupe leading-relaxed mb-4">
+        This button is currently using a placeholder link. Open <code class="px-1.5 py-0.5 rounded bg-cream text-espresso text-xs">index.html</code> and update <strong class="text-espresso" id="config-key-name">SERELLE_CONFIG</strong> at the top of the <code class="px-1.5 py-0.5 rounded bg-cream text-espresso text-xs">&lt;script&gt;</code> tag with your live Google Form URL.
+      </p>
+      <button type="button" id="ack-config-notice"
+        class="w-full py-3 rounded-xl bg-crimson text-white text-sm font-semibold hover:bg-crimsonLight transition-colors">
+        Got it
+      </button>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-espresso text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    /* ==========================================================================
+       CRITICAL CONFIGURATION BLOCK
+       Paste your live Google Form URLs below before publishing for Dec 20.
+       Leave siteUrl as "" to automatically use the current page URL for QR codes.
+       ========================================================================== */
+    const SERELLE_CONFIG = {
+      communityFormUrl: "https://forms.gle/REPLACE_WITH_COMMUNITY_SIGNUP_FORM",//join community link
+      surveyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdcqXksU1-swVQZVOaDQjIdTX2fR7E57oRqDAsH1PT7r9KVlg/viewform?usp=dialog",
+      siteUrl: "" // If empty, dynamically uses window.location.href
+    };
+
+    // --------------------------------------------------------------------------
+    // 1. Mobile Hamburger Menu
+    // --------------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : isCurrentlyHidden;
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      menuIconOpen.classList.toggle('hidden', shouldOpen);
+      menuIconClose.classList.toggle('hidden', !shouldOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // --------------------------------------------------------------------------
+    // 2. Symptom Prevalence Bars (n = 53) Animated via IntersectionObserver
+    // --------------------------------------------------------------------------
+    const symptomsData = [
+      { label: 'Irregular cycles (skips months, unpredictable dates)', pct: 49.1, count: 26, color: 'bg-crimson' },
+      { label: 'Severe menstrual pain (stops work/study)', pct: 45.3, count: 24, color: 'bg-crimsonLight' },
+      { label: 'Heavy bleeding or large clots', pct: 45.3, count: 24, color: 'bg-crimsonLight' },
+      { label: 'Adult acne', pct: 45.3, count: 24, color: 'bg-crimson/80' },
+      { label: 'Sudden weight changes', pct: 41.5, count: 22, color: 'bg-espresso/80' },
+      { label: 'Hair thinning', pct: 37.7, count: 20, color: 'bg-espresso/65' },
+      { label: 'Extreme fatigue or brain fog', pct: 34.0, count: 18, color: 'bg-taupe' },
+    ];
+
+    const symptomBarsContainer = document.getElementById('symptom-bars');
+    symptomsData.forEach((item) => {
+      const row = document.createElement('div');
+      row.innerHTML = `
+        <div class="flex justify-between items-baseline gap-3 text-xs sm:text-sm mb-1.5">
+          <span class="font-medium text-espresso">${item.label}</span>
+          <span class="font-semibold text-crimson shrink-0">${item.pct.toFixed(1)}% <span class="text-taupe font-normal">(${item.count})</span></span>
+        </div>
+        <div class="w-full h-3 bg-cream border border-borderWarm/60 rounded-full overflow-hidden">
+          <div class="bar-fill h-full ${item.color} rounded-full" style="width: 0%" data-target="${item.pct}%"></div>
+        </div>
+      `;
+      symptomBarsContainer.appendChild(row);
+    });
+
+    const animateSymptomBars = () => {
+      document.querySelectorAll('.bar-fill').forEach((bar) => {
+        bar.style.width = bar.getAttribute('data-target');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const barObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateSymptomBars();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      barObserver.observe(symptomBarsContainer);
+    } else {
+      animateSymptomBars();
+    }
+
+    // --------------------------------------------------------------------------
+    // 3. Anonymous Verbatim Quotes (n = 53) & Age Group Filtering
+    // --------------------------------------------------------------------------
+   const voicesData = [
+      // 18–24
+      {
+        age: '18–24',
+        theme: 'OTC Safety & Dismissal',
+        quote: "My pain on day 1 is so bad I take 6–8 ibuprofen to knock me out... I knew the guy would be like 'yeah no that's normal here's a card of ibuprofen' and that is exactly what he said.",
+      },
+      {
+        age: '18–24',
+        theme: 'Heavy Clots & Cost',
+        quote: "I stay all day on bed... I used to have at least 1½ Panadol packet, 2 at a time; if not I can't bear the pain. I couldn't consult a doctor due to financial concerns.",
+      },
+      {
+        age: '18–24',
+        theme: 'Medical Dismissal',
+        quote: "Doctors who will properly look into it other than saying take Mefen 500.",
+      },
+      {
+        age: '18–24',
+        theme: 'App Expectations',
+        quote: "As long as it won’t be like the 'reminder to drink water' kinda period apps.",
+      },
+      {
+        age: '18–24',
+        theme: 'Data Privacy',
+        quote: "I’d really love it if we could include the policies to protect data so the information stays confidential.",
+      },
+      {
+        age: '18–24',
+        theme: 'Heavy Flow & Products',
+        quote: "Like period underwear is not built for medium-heavy flow baddies.",
+      },
+      {
+        age: '18–24',
+        theme: 'School Literacy',
+        quote: "Proper education about this from a young age. We are often neglecting this topic and are dismissed when we bring up the issues.",
+      },
+      {
+        age: '18–24',
+        theme: 'Work & Study',
+        quote: "Period leaves — I'm suggesting monthly 1-day leave for period for working girls.",
+      },
+      {
+        age: '18–24',
+        theme: 'Pain Relief Access',
+        quote: "TENS device for periods that can be bought from regular shops in Sri Lanka.",
+      },
+      // 25–34
+      {
+        age: '25–34',
+        theme: 'Breaking Taboos',
+        quote: "Wished nationwide females themselves have a better idea and knowledge about menstrual products, and reproductive health instead of seeing it as a taboo subject even within the female community.",
+      },
+      {
+        age: '25–34',
+        theme: 'Heavy Flow & Comfort',
+        quote: "Since heavy bleed might not be enough for period underwear, cup feels discomforting.",
+      },
+      {
+        age: '25–34',
+        theme: 'Preventative Care',
+        quote: "Probably a mandatory annual check-up along with feedback from a doctor.",
+      },
+      // 35+
+      {
+        age: '35+',
+        theme: 'Perimenopause',
+        quote: "It's been going on so long it's normal for me with almost every cycle now... The period has got heavier with perimenopause.",
+      },
+      {
+        age: '35+',
+        theme: 'Taking Pain Seriously',
+        quote: "THAT MEN TAKE THIS SERIOUSLY!!!",
+      },
+      {
+        age: '35+',
+        theme: 'Access & Privacy',
+        quote: "I wish Sri Lanka had affordable reproductive health clinics where women could receive confidential advice.",
+      },
+      {
+        age: '35+',
+        theme: 'Heavy Flow Pads',
+        quote: "Proper sanitary pads as most of the ones in the market are not that effective on very heavy flow days.",
+      },
+      {
+        age: '35+',
+        theme: 'Early Education',
+        quote: "More information on the subject and open and honest conversation and education on the subject beginning in school.",
+      },
+      {
+        age: '35+',
+        theme: 'Post-Hysterectomy',
+        quote: "Don't get it now as womb was removed.",
+      },
+    ];
+
+    const quotesGrid = document.getElementById('quotes-grid');
+    function renderVoices(filter = 'all') {
+      quotesGrid.innerHTML = '';
+      const filtered = filter === 'all' ? voicesData : voicesData.filter((v) => v.age === filter);
+
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'bg-cream border border-borderWarm rounded-3xl p-6 flex flex-col justify-between card-hover';
+        card.innerHTML = `
+          <div>
+            <span class="font-serif text-3xl text-crimson/40 leading-none block mb-2">&ldquo;</span>
+            <p class="font-serif text-[15px] sm:text-base text-espresso leading-relaxed mb-5">${item.quote}</p>
+          </div>
+          <div class="pt-4 border-t border-borderWarm flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-espresso">${item.age}</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-borderWarm text-taupe font-medium">${item.theme}</span>
+          </div>
+        `;
+        quotesGrid.appendChild(card);
+      });
+    }
+    renderVoices('all');
+
+    document.querySelectorAll('.voice-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.voice-filter-btn').forEach((b) => {
+          b.classList.remove('bg-crimson', 'text-white', 'border-crimson');
+          b.classList.add('bg-cream', 'text-taupe', 'border-borderWarm');
+        });
+        btn.classList.remove('bg-cream', 'text-taupe', 'border-borderWarm');
+        btn.classList.add('bg-crimson', 'text-white', 'border-crimson');
+        renderVoices(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // --------------------------------------------------------------------------
+    // 4. Role Selector Helper Messaging in "Join the Community"
+    // --------------------------------------------------------------------------
+    const roleDescriptions = {
+      beta: 'Get early updates of Serelle v1, receive invites to our open awareness sessions, and help test features shaped for real cycles.',
+      medical: 'Help validate Serelle’s clinical triage thresholds, painkiller safety alerts, and 1-Click Doctor Summary PDF—or join our vetted directory.',
+      tech: 'Advise on offline-first Flutter storage, local encryption, and explainable adaptive cycle pattern logic.',
+      awareness: 'Collaborate with us to host stigma-free menstrual and reproductive health awareness sessions at your school, university, or community.',
+    };
+
+    const roleHelperText = document.getElementById('role-helper-text');
+    document.querySelectorAll('.role-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.role-pill').forEach((p) => {
+          p.classList.remove('bg-crimson', 'text-white', 'border-crimson');
+          p.classList.add('bg-cream', 'text-taupe', 'border-borderWarm');
+        });
+        pill.classList.remove('bg-cream', 'text-taupe', 'border-borderWarm');
+        pill.classList.add('bg-crimson', 'text-white', 'border-crimson');
+        const key = pill.getAttribute('data-role');
+        roleHelperText.textContent = roleDescriptions[key] || roleDescriptions.beta;
+      });
+    });
+
+    // --------------------------------------------------------------------------
+    // 5. Google Form CTA Handler + Placeholder Reminder Modal
+    // --------------------------------------------------------------------------
+    const configNoticeModal = document.getElementById('config-notice-modal');
+    const configKeyName = document.getElementById('config-key-name');
+
+    function closeConfigNotice() {
+      configNoticeModal.classList.add('hidden');
+    }
+
+    document.getElementById('close-config-notice').addEventListener('click', closeConfigNotice);
+    document.getElementById('ack-config-notice').addEventListener('click', closeConfigNotice);
+    configNoticeModal.addEventListener('click', (e) => {
+      if (e.target === configNoticeModal) closeConfigNotice();
+    });
+
+    document.querySelectorAll('[data-form-link]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const configKey = btn.getAttribute('data-form-link');
+        const targetUrl = SERELLE_CONFIG[configKey] || '';
+
+        if (!targetUrl || targetUrl.includes('REPLACE_WITH')) {
+          configKeyName.textContent = `SERELLE_CONFIG.${configKey}`;
+          configNoticeModal.classList.remove('hidden');
+          return;
+        }
+
+        const newTab = document.createElement('a');
+        newTab.href = targetUrl;
+        newTab.target = '_blank';
+        newTab.rel = 'noopener noreferrer';
+        document.body.appendChild(newTab);
+        newTab.click();
+        document.body.removeChild(newTab);
+      });
+    });
+
+    // --------------------------------------------------------------------------
+    // 6. Live Event QR Code Modal (via qrcodejs)
+    // --------------------------------------------------------------------------
+    const qrModal = document.getElementById('qr-modal');
+    const qrContainer = document.getElementById('qrcode-container');
+    const qrUrlDisplay = document.getElementById('qr-url-display');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      setTimeout(() => toastEl.classList.add('hidden'), 2600);
+    }
+
+    function getActiveSiteUrl() {
+      return SERELLE_CONFIG.siteUrl && SERELLE_CONFIG.siteUrl.trim() !== ''
+        ? SERELLE_CONFIG.siteUrl.trim()
+        : window.location.href;
+    }
+
+    function openQrModal() {
+      const url = getActiveSiteUrl();
+      qrUrlDisplay.textContent = url;
+      qrContainer.innerHTML = '';
+
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+          text: url,
+          width: 200,
+          height: 200,
+          colorDark: '#1F1A17',
+          colorLight: '#FAF7F2',
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      } else {
+        qrContainer.innerHTML = '<p class="text-xs text-taupe p-4">QR generator unavailable offline.</p>';
+      }
+
+      qrModal.classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      qrModal.classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-open-qr]').forEach((btn) => {
+      btn.addEventListener('click', openQrModal);
+    });
+    document.getElementById('close-qr-modal').addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    document.getElementById('copy-url-btn').addEventListener('click', () => {
+      const url = getActiveSiteUrl();
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Page link copied to clipboard');
+      } catch (err) {
+        showToast('Copy failed — select the link manually');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQrModal();
+        closeConfigNotice();
+      }
+    });
+  </script>
+</body>
+</html>
